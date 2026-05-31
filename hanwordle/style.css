@@ -1,0 +1,156 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  background: #F7F7F5;
+  color: #1A1A1A;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.header { text-align: center; margin-bottom: 12px; }
+.title { font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #2E7D32; }
+.sub { font-size: 12px; color: #999; margin-top: 4px; }
+
+.hint-box {
+  width: min(92%, 340px);
+  background: #EAF5E9;
+  border: 1px solid #CDE6CB;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hint-label {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  background: #6AAA64;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.hint-text {
+  flex: 1;
+  font-size: 15px;
+  color: #2E5A2B;
+  line-height: 1.4;
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cell {
+  width: 58px; height: 58px;
+  border: 2px solid #D3D6DA;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700;
+  background: white;
+  transition: transform 0.1s;
+}
+.cell.filled { border-color: #999; }
+.cell.correct { background: #6AAA64; border-color: #6AAA64; color: white; }
+.cell.present { background: #C9B458; border-color: #C9B458; color: white; }
+.cell.absent  { background: #787C7E; border-color: #787C7E; color: white; }
+.cell.pop { animation: pop 0.15s; }
+@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+.row.shake { animation: shake 0.4s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+
+.message {
+  height: 20px;
+  font-size: 13px;
+  color: #C0392B;
+  margin-bottom: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  width: min(92%, 340px);
+}
+#guess-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  border: 2px solid #D3D6DA;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 2px;
+  background: white;
+  -webkit-user-select: text; user-select: text;
+}
+#guess-input:focus { outline: none; border-color: #6AAA64; }
+#btn-submit {
+  flex: 0 0 56px;
+  height: 46px;
+  background: #6AAA64;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+#btn-submit:active { background: #5d9657; }
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 11px;
+  color: #666;
+}
+.legend span { display: flex; align-items: center; gap: 4px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.correct { background: #6AAA64; }
+.sw.present { background: #C9B458; }
+.sw.absent { background: #787C7E; }
+
+.restart {
+  margin-top: 18px;
+  padding: 8px 22px;
+  background: transparent;
+  color: #888;
+  border: 1px solid #D3D6DA;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-box {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 36px;
+  text-align: center;
+  max-width: 300px;
+}
+.overlay-emoji { font-size: 46px; }
+.overlay-title { font-size: 20px; font-weight: 700; margin: 6px 0; }
+.overlay-answer { font-size: 30px; font-weight: 800; letter-spacing: 4px; color: #2E7D32; margin: 8px 0; }
+.overlay-meaning { font-size: 13px; color: #777; line-height: 1.5; margin-bottom: 20px; }
+#btn-replay {
+  padding: 11px 30px;
+  background: #6AAA64;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}

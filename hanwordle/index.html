@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>成语猜猜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">成语猜猜</div>
+    <div class="sub">读提示猜成语 · 6 次机会</div>
+  </div>
+
+  <div class="hint-box">
+    <span class="hint-label">谜面</span>
+    <span class="hint-text" id="hint">—</span>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div id="message" class="message"></div>
+
+  <div class="input-row">
+    <input id="guess-input" type="text" inputmode="text" maxlength="4"
+           placeholder="输入四字成语" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="btn-submit">猜</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw correct"></i>对位置</span>
+    <span><i class="sw present"></i>有此字</span>
+    <span><i class="sw absent"></i>无此字</span>
+  </div>
+
+  <button id="btn-restart" class="restart">换一题</button>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji" id="ov-emoji">🎉</div>
+      <div class="overlay-title" id="ov-title">答对了!</div>
+      <div class="overlay-answer" id="ov-answer"></div>
+      <div class="overlay-meaning" id="ov-meaning"></div>
+      <button id="btn-replay">再来一题</button>
+    </div>
+  </div>
+
+  <script src="idioms.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

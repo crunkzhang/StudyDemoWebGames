@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 开始:难度 + 风格 -->
+  <div id="start" class="start">
+    <div class="df-emblem">🐢</div>
+    <h1 class="df-title">海龟汤</h1>
+    <p class="df-sub">只问是非，还原被隐藏的真相</p>
+
+    <div class="pick">
+      <div class="pick-label">难度</div>
+      <div class="seg" id="diffSeg">
+        <button data-d="easy">简单</button>
+        <button data-d="normal" class="on">普通</button>
+        <button data-d="hard">困难</button>
+      </div>
+    </div>
+
+    <div class="pick">
+      <div class="pick-label">风格</div>
+      <div class="chips" id="themeChips">
+        <button data-t="" class="on">🎲 随机</button>
+        <button data-t="悬疑命案">🔪 悬疑命案</button>
+        <button data-t="恐怖灵异">🏚️ 恐怖灵异</button>
+        <button data-t="情感温情">💔 情感温情</button>
+        <button data-t="纯逻辑脑洞">🧠 纯逻辑</button>
+        <button data-t="都市日常">🌆 都市日常</button>
+        <button data-t="历史古风">⏳ 历史古风</button>
+      </div>
+    </div>
+
+    <div class="pick">
+      <div class="pick-label">AI 模型</div>
+      <div class="chips" id="modelChips"></div>
+    </div>
+
+    <button id="startBtn" class="primary-btn">开始破案</button>
+    <button id="galleryLink" class="ghost-link">📖 汤底图鉴</button>
+  </div>
+
+  <!-- 游戏 -->
+  <section id="surface" class="surface">
+    <div class="case-head">
+      <span class="case-tag">悬案 · CASE</span>
+      <span id="qcount" class="qcount">已问 0</span>
+    </div>
+    <h2 id="caseTitle" class="case-title"></h2>
+    <p id="caseBody" class="case-body">正在出题…</p>
+    <div class="case-goal">🔍 通过是非提问，还原被隐藏的真相</div>
+  </section>
+
+  <div id="feed" class="feed"></div>
+
+  <button id="guessBtn" class="solve-btn">🔍 我要解答 · 揭晓真相</button>
+
+  <div class="actions">
+    <button id="hintBtn">💡 提示</button>
+    <button id="swapBtn">🔄 换一题</button>
+    <button id="giveUpBtn">🏳️ 放弃</button>
+  </div>
+
+  <div class="inputbar">
+    <input id="q" type="text" placeholder="问一个是非题…" autocomplete="off"/>
+    <button id="send">问</button>
+  </div>
+
+  <!-- 汤底图鉴 -->
+  <div id="gallery" class="gallery hidden">
+    <div class="gallery-head">
+      <span>📖 汤底图鉴</span>
+      <button id="galleryClose">✕</button>
+    </div>
+    <div id="galleryList" class="gallery-list"></div>
+  </div>
+
+  <script src="bridge.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>泡泡龙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">泡泡龙</div>
+    <div class="stats">
+      <div class="stat"><div class="label">分数</div><div class="value" id="score">0</div></div>
+      <div class="stat"><div class="label">最高</div><div class="value" id="best">0</div></div>
+    </div>
+  </div>
+  <canvas id="board"></canvas>
+  <div class="hint">拖动瞄准 · 松手发射</div>
+  <button id="btn-restart" class="restart">重新开始</button>
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji" id="ov-emoji">🎉</div>
+      <div class="overlay-title" id="ov-title">通关!</div>
+      <div class="overlay-score" id="ov-score"></div>
+      <button id="btn-replay">再来一局</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

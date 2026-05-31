@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>无尽跑酷</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hud">
+    <div class="title">无尽跑酷</div>
+    <div class="stats">
+      <span>🏃 <span id="dist">0</span>m</span>
+      <span>🪙 <span id="coins">0</span></span>
+      <span>🏆 <span id="best">0</span></span>
+    </div>
+  </div>
+  <canvas id="board"></canvas>
+  <div class="hint">点击屏幕跳跃 · 可二段跳</div>
+  <div id="start" class="overlay">
+    <div class="overlay-box">
+      <div class="overlay-emoji">🦖</div>
+      <div class="overlay-title">无尽跑酷</div>
+      <div class="overlay-sub">躲避障碍,收集金币,跑得越远越高分</div>
+      <button id="btn-start">开始</button>
+    </div>
+  </div>
+  <div id="over" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji">💥</div>
+      <div class="overlay-title">撞墙了</div>
+      <div class="overlay-sub" id="over-stat"></div>
+      <button id="btn-replay">再跑一次</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

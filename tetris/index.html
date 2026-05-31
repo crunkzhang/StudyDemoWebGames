@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>俄罗斯方块</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">俄罗斯方块</div>
+    <div class="stats">
+      <div class="stat"><div class="label">分数</div><div class="value" id="score">0</div></div>
+      <div class="stat"><div class="label">行数</div><div class="value" id="lines">0</div></div>
+      <div class="stat"><div class="label">等级</div><div class="value" id="level">1</div></div>
+    </div>
+  </div>
+  <canvas id="board"></canvas>
+  <div class="controls">
+    <button id="btn-left">◀</button>
+    <button id="btn-rotate">↻</button>
+    <button id="btn-right">▶</button>
+    <button id="btn-down">▼</button>
+    <button id="btn-drop">⤓</button>
+  </div>
+  <button id="btn-restart" class="restart">重新开始</button>
+  <div id="gameover" class="gameover hidden">
+    <div class="gameover-box">
+      <div class="gameover-title">游戏结束</div>
+      <div class="gameover-score" id="final-score">0 分</div>
+      <button id="btn-replay">再来一局</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">2048</div>
+      <div class="score-wrap">
+        <div class="score-box"><div class="label">分数</div><div id="score">0</div></div>
+        <div class="score-box"><div class="label">最高</div><div id="best">0</div></div>
+      </div>
+    </header>
+    <button id="restart" class="btn">重新开始</button>
+    <div id="board" class="board"></div>
+    <div id="gameover" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-title">游戏结束</div>
+        <div class="overlay-sub">得分 <span id="final-score">0</span></div>
+        <button id="overlay-restart" class="btn primary">再来一局</button>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

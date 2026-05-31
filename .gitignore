@@ -1,0 +1,9 @@
+# 打包产物(走 OSS,不进仓库)
+dist/
+# 系统/编辑器
+.DS_Store
+*.swp
+.idea/
+.vscode/
+# ossutil 配置(含密钥,绝不提交)
+.ossutilconfig

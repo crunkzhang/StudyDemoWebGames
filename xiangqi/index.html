@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>中国象棋</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">中国象棋</div>
+    <div class="turn-badge" id="turn-badge">
+      <span class="dot red"></span>
+      <span id="turn-text">红方先行</span>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <canvas id="board"></canvas>
+  </div>
+
+  <div class="status" id="status">点击棋子选中,再点目标位置落子</div>
+
+  <div class="controls">
+    <button id="btn-undo" class="ctrl-btn">悔棋</button>
+    <button id="btn-restart" class="ctrl-btn primary">重新开始</button>
+    <div class="level">
+      <span class="level-label">AI</span>
+      <select id="level-select">
+        <option value="2">初级</option>
+        <option value="3" selected>中级</option>
+        <option value="4">高级</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji" id="overlay-emoji">🎉</div>
+      <div class="overlay-title" id="overlay-title">红方胜</div>
+      <button id="btn-replay">再来一局</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

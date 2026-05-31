@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>扫雷</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">扫雷</div>
+    <div class="stats">
+      <div class="stat"><div class="label">地雷</div><div class="value" id="mines">10</div></div>
+      <div class="stat"><div class="label">时间</div><div class="value" id="time">000</div></div>
+    </div>
+  </div>
+  <div class="mode-bar">
+    <button id="btn-mode" class="mode dig">⛏ 挖掘</button>
+    <span class="hint">长按格子也可插旗</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button id="btn-restart" class="restart">重新开始</button>
+  <div id="result" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-title" id="result-title">通关!</div>
+      <div class="overlay-score" id="result-msg"></div>
+      <button id="btn-replay">再来一局</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

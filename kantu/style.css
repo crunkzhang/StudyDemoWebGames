@@ -1,0 +1,134 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  background: #FFF6E6;
+  color: #4A3B28;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.header {
+  width: 100%; max-width: 420px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.title { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #E07B39; }
+.progress { font-size: 13px; color: #B08968; background: #FBE8CE; padding: 4px 12px; border-radius: 999px; }
+
+.stage-wrap {
+  width: min(94%, 420px);
+  flex: 1;
+  max-height: 46vh;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.stage {
+  width: 100%;
+  min-height: 180px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(224,123,57,0.12);
+  border: 2px solid #FBE8CE;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+/* 谜面内常用类(供 puzzles.js 复用) */
+.stage .big { font-size: clamp(40px, 14vw, 72px); line-height: 1.1; }
+.stage .glyph { font-size: clamp(34px, 11vw, 60px); font-weight: 800; }
+.stage .row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.stage .col { display: flex; flex-direction: column; align-items: center; }
+
+.slots {
+  display: flex; gap: 10px; margin-bottom: 16px;
+}
+.slot {
+  width: 56px; height: 56px;
+  border: 2px dashed #E0B98A;
+  border-radius: 12px;
+  background: #FFFDF8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 700; color: #4A3B28;
+}
+.slot.filled { border-style: solid; border-color: #E07B39; background: #FFF1E2; }
+.slots.shake { animation: shake 0.4s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+
+.bank {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  width: min(96%, 420px);
+}
+.tile {
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid #EBD9BE;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700; color: #4A3B28;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  transition: transform 0.08s, opacity 0.12s;
+}
+.tile:active { transform: scale(0.92); }
+.tile.used { opacity: 0; pointer-events: none; }
+
+.toolbar {
+  margin-top: 18px;
+  display: flex; gap: 10px;
+}
+.tool {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #EBD9BE;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #8A6D4B;
+}
+.tool:active { background: #FBE8CE; }
+
+.toast {
+  position: fixed;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.78);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(74,59,40,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-box {
+  background: white;
+  border-radius: 18px;
+  padding: 28px 36px;
+  text-align: center;
+  max-width: 320px;
+}
+.overlay-emoji { font-size: 48px; }
+.overlay-answer { font-size: 30px; font-weight: 800; letter-spacing: 4px; color: #E07B39; margin: 8px 0; }
+.overlay-explain { font-size: 14px; color: #7A6A55; line-height: 1.55; margin-bottom: 20px; }
+#btn-next, #btn-replay {
+  padding: 11px 32px;
+  background: #E07B39;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}

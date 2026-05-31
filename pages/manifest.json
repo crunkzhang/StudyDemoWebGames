@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 4,
+  "pages": [
+    {
+      "id": "me",
+      "version": "1.2",
+      "url": "https://cz-rn-bundle.oss-cn-hangzhou.aliyuncs.com/pages/me/me-v1.2.json",
+      "sha256": "99e8af3ebb06504925221ca55259a62d74d24302375750cf3e4ed738a0cc491c",
+      "minClient": 1,
+      "grayscale": {
+        "percentage": 100,
+        "whitelist": []
+      }
+    },
+    {
+      "id": "activity",
+      "version": "1.0",
+      "url": "https://cz-rn-bundle.oss-cn-hangzhou.aliyuncs.com/pages/activity/activity-v1.0.json",
+      "sha256": "9c43cf3a55e56928edb0faf9c57ea285db4805b9d2e934c17d19a547b02e2bf1",
+      "minClient": 1,
+      "grayscale": {
+        "percentage": 100,
+        "whitelist": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>看图猜成语</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">看图猜成语</div>
+    <div class="progress" id="progress">第 1 关</div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="slots" id="slots"></div>
+
+  <div class="bank" id="bank"></div>
+
+  <div class="toolbar">
+    <button id="btn-hint" class="tool">💡 提示</button>
+    <button id="btn-clear" class="tool">↺ 清空</button>
+    <button id="btn-skip" class="tool">跳过 ⏭</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji">🎉</div>
+      <div class="overlay-answer" id="ov-answer"></div>
+      <div class="overlay-explain" id="ov-explain"></div>
+      <button id="btn-next">下一关 →</button>
+    </div>
+  </div>
+
+  <div id="done" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-emoji">🏆</div>
+      <div class="overlay-answer">全部通关!</div>
+      <div class="overlay-explain" id="done-stat"></div>
+      <button id="btn-replay">再玩一轮</button>
+    </div>
+  </div>
+
+  <script src="puzzles.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
